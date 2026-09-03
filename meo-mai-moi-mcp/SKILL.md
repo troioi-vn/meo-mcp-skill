@@ -1,6 +1,6 @@
 ---
 name: meo-mai-moi-mcp
-description: "Connect, authorize, and safely use Meo Mai Moi through its OAuth MCP gateway for pet profiles, care and health records, habits, microchips, litters, sharing, rehoming or placement, public questions on a listing, helper profiles, messages, groups, pet finances, notifications, and account workflows. Use when a user asks an OAuth-capable agent such as Codex, Cursor, or OpenClaw to connect or authorize Meo Mai Moi, manage Meo data, choose scopes or presets, list pets, coordinate pet care, or automate a pet-related workflow. In OpenClaw and Codex, configure the native MCP entry, complete OAuth, probe, and have the user start a new session before the first Meo call. Do not use for direct REST API or personal-token integrations; use the separate meo-mai-moi skill instead."
+description: "Use when the user asks to connect to, authorize, or do anything with Meo Mai Moi through its remote OAuth MCP gateway: a pet, care, placement, finance, or account task run over MCP, or choosing and upgrading the scopes one needs. Not for direct REST calls with a personal Meo API token, which the separate meo-mai-moi skill covers."
 ---
 
 # Meo Mai Moi MCP
