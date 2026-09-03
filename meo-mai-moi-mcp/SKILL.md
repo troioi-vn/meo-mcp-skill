@@ -1,6 +1,6 @@
 ---
 name: meo-mai-moi-mcp
-description: "Connect, authorize, and safely use Meo Mai Moi through its OAuth MCP gateway for pet profiles, care and health records, habits, microchips, sharing, rehoming or placement, helper profiles, messages, groups, pet finances, notifications, and account workflows. Use when a user asks an OAuth-capable agent such as Codex, Cursor, or OpenClaw to connect or authorize Meo Mai Moi, manage Meo data, choose scopes or presets, list pets, coordinate pet care, or automate a pet-related workflow. In OpenClaw and Codex, configure the native MCP entry, complete OAuth, probe, and have the user start a new session before the first Meo call. Do not use for direct REST API or personal-token integrations; use the separate meo-mai-moi skill instead."
+description: "Connect, authorize, and safely use Meo Mai Moi through its OAuth MCP gateway for pet profiles, care and health records, habits, microchips, litters, sharing, rehoming or placement, public questions on a listing, helper profiles, messages, groups, pet finances, notifications, and account workflows. Use when a user asks an OAuth-capable agent such as Codex, Cursor, or OpenClaw to connect or authorize Meo Mai Moi, manage Meo data, choose scopes or presets, list pets, coordinate pet care, or automate a pet-related workflow. In OpenClaw and Codex, configure the native MCP entry, complete OAuth, probe, and have the user start a new session before the first Meo call. Do not use for direct REST API or personal-token integrations; use the separate meo-mai-moi skill instead."
 ---
 
 # Meo Mai Moi MCP
@@ -37,6 +37,7 @@ Everyday care and Full management scope strings live in [references/connection.m
 - Discover current state and resolve stable IDs before mutating.
 - For updates and deletes, preserve the version returned by the matching read.
 - Use a new idempotency key for each intended write. Reuse it only to retry the exact same write after an uncertain transport failure.
+- A few tools take no idempotency key, because the route behind them has no replay protection. Do not invent one, and do not retry those writes blindly after an uncertain failure: read first and check whether the write landed.
 - Treat sharing, rehoming/placement, messages, groups, finance, invitations, medical media, and personal profile data as sensitive.
 - Verify a completed write with the relevant read tool.
 

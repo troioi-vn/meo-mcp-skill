@@ -2,7 +2,7 @@
 
 **Pet management for nerds.** A portable agent skill for safely connecting to the Meo Mai Moi OAuth MCP gateway.
 
-It helps Codex, Cursor, OpenClaw, and other `SKILL.md`-compatible agents use `https://mcp.meo-mai-moi.com/mcp` for pet profiles, care and health records, rehoming, sharing, messaging, groups, finances, notifications, and account workflows.
+It helps Codex, Cursor, OpenClaw, and other `SKILL.md`-compatible agents use `https://mcp.meo-mai-moi.com/mcp` for pet profiles, care and health records, litters, rehoming, sharing, listing questions, messaging, groups, finances, notifications, and account workflows.
 
 The skill does not contain credentials and never asks users to paste tokens. It guides an agent through native OAuth, named scope presets, discovery, read-first workflows, stable targets, idempotency, and verification. In OpenClaw, an explicit “connect” request lets the agent configure its own native MCP entry, complete OAuth, probe the server, and ask you to start a new session (`/new` or `/reset`) before the first Meo call.
 

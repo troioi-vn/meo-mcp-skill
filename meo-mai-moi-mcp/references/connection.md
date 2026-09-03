@@ -45,6 +45,8 @@ When the user names a narrower task, request only that task's scopes—not a pre
 | Care routines | `habits:read` or `habits:read,habits:write` |
 | Microchip identity | `microchips:read` or `microchips:read,microchips:write` |
 | Sharing a pet | `sharing:read` or `sharing:read,sharing:write` |
+| Litters and littermates | `pets:read` or `pets:read,pets:write` |
+| Public questions on a listing | `placement:read` or `placement:read,placement:write` |
 | Rehoming, fostering, sitting, helpers | the relevant `placement:*` and/or `helpers:*` pair |
 | Chats and messages | `messages:read` or `messages:read,messages:write` |
 | Groups | `groups:read` or `groups:read,groups:write` |
