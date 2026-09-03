@@ -1,6 +1,6 @@
 ---
 name: meo-mai-moi-mcp
-description: "Connect, authorize, and safely use Meo Mai Moi through its OAuth MCP gateway for pet profiles, care and health records, habits, microchips, sharing, rehoming or placement, helper profiles, messages, groups, pet finances, notifications, and account workflows. Use when a user asks an OAuth-capable agent such as Codex, Cursor, or OpenClaw to connect or authorize Meo Mai Moi, manage Meo data, choose scopes or presets, list pets, coordinate pet care, or automate a pet-related workflow. In OpenClaw, configure the native MCP entry, complete OAuth, probe, and have the user start a new session before the first Meo call. Do not use for direct REST API or personal-token integrations; use the separate meo-mai-moi skill instead."
+description: "Connect, authorize, and safely use Meo Mai Moi through its OAuth MCP gateway for pet profiles, care and health records, habits, microchips, sharing, rehoming or placement, helper profiles, messages, groups, pet finances, notifications, and account workflows. Use when a user asks an OAuth-capable agent such as Codex, Cursor, or OpenClaw to connect or authorize Meo Mai Moi, manage Meo data, choose scopes or presets, list pets, coordinate pet care, or automate a pet-related workflow. In OpenClaw and Codex, configure the native MCP entry, complete OAuth, probe, and have the user start a new session before the first Meo call. Do not use for direct REST API or personal-token integrations; use the separate meo-mai-moi skill instead."
 ---
 
 # Meo Mai Moi MCP
@@ -16,7 +16,7 @@ Use the OAuth MCP gateway for Meo Mai Moi: pet management for nerds. Meo Mai Moi
    - **Configured**: the client has a saved `meo-mai-moi` server entry.
    - **OAuth success**: tokens were exchanged and stored.
    - **MCP probe success**: a live client session reaches the gateway (OpenClaw: `openclaw mcp probe meo-mai-moi`).
-   - **Native tool projection**: Meo tools are callable in the *current* agent session (after OpenClaw `/new` or `/reset`, or an equivalent client reload).
+   - **Native tool projection**: Meo tools are callable in the *current* agent session (after OpenClaw `/new` or `/reset`, a Codex CLI restart into a fresh session, or an equivalent client reload).
 5. Only after projection, discover tools and start with a read such as `list_pets`.
 
 Never ask for an OAuth access token, refresh token, client secret, stored OAuth file, or Meo personal API token. A headless OpenClaw flow has a narrow private-chat exception for the short-lived authorization URL and single-use code; follow [references/openclaw.md](references/openclaw.md).

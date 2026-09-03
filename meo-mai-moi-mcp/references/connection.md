@@ -68,6 +68,14 @@ Do not treat these as one state:
 
 A successful probe does not prove the current chat can call Meo tools. An empty or unrelated `tool_search` result does not prove the Meo server lacks tools.
 
+### Reaching projection in Codex
+
+Adding the server and completing OAuth do not retrofit tools into a Codex conversation that is already running; its tool registry was built before the server existed. Close and reopen Codex CLI, then start a fresh session. Confirm `mcp__meo_mai_moi__list_pets` is available before the first Meo call.
+
+Do not use `codex exec` to work around missing projection. It starts a separate client and session with its own approval policy, so its success or failure proves nothing about the session the user is in.
+
+Note also that `codex mcp add` opens OAuth by itself at the full default scope set. To authorize a preset or a narrower task scope, cancel that flow and run `codex mcp login --scopes ...`; the saved server entry survives the cancellation.
+
 ## First-call pattern
 
 For “show my pets,” connect with `pets:read` (or Everyday care when the request was broad), confirm projection, discover tools, then call `list_pets` with `{}`. Summarize only what the user needs.
