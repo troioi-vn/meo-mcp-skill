@@ -14,6 +14,17 @@ Codex, Cursor, OpenClaw, and other OAuth-capable MCP clients share the same endp
 
 When the user explicitly asks to connect or authorize Meo, prefer the client's own MCP configuration surface and initiate OAuth on their behalf. Fall back to user-run commands only when the client cannot modify its MCP configuration or execution policy blocks the required command.
 
+## Headless agents
+
+When no browser will ever be available (a server, a scheduled job), OAuth consent cannot complete. Use an agent client:
+
+1. Ask the user to open the Developer page in Meo Mai Moi, create an **agent client**, pick scopes with the same rules as below, and save the client id and secret into the host's secret store. The page shows the secret once.
+2. Read the secret from that store; never ask for it in chat and never write it to a repository.
+3. Exchange it at `https://mcp.meo-mai-moi.com/token` with `grant_type=client_credentials`, `resource=https://mcp.meo-mai-moi.com/mcp`, and HTTP Basic client authentication. The access token lasts at most an hour and comes without a refresh token: repeat the exchange when it expires or a call returns `401`.
+4. A failed exchange returns `invalid_client`. The client may have been revoked or expired; ask the user to check the Developer page rather than retrying.
+
+Prefer browser OAuth whenever the user can complete it once: it needs no stored secret.
+
 ## Named presets
 
 ### Everyday care (default for broad requests)
