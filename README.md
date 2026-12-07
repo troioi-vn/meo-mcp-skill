@@ -14,7 +14,7 @@ Install the `meo-mai-moi-mcp/` folder using your agent's normal skill mechanism,
 openclaw skills install @troioi-vn/meo-mai-moi-mcp
 ```
 
-Then tell the agent: “Connect and authorize Meo Mai Moi.” The agent should add the native MCP server with the Everyday care preset, give you the Meo consent link, probe the connection, ask you to `/new`, and begin with `list_pets` in that fresh session. For Codex and Cursor, install the same portable folder in the client's skills location.
+Then tell the agent: “Connect and authorize Meo Mai Moi.” The agent should add the native MCP server with the Everyday care preset, give you the Meo consent link, probe the connection, ask you to `/new`, and confirm sign-in with a successful `list_pets` in that fresh session; a passing probe alone does not prove it. For Codex and Cursor, install the same portable folder in the client's skills location.
 
 ClawHub listing: [`@troioi-vn/meo-mai-moi-mcp`](https://clawhub.ai/troioi-vn/skills/meo-mai-moi-mcp)
 
