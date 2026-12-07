@@ -80,7 +80,7 @@ Do not treat these as one state:
 4. **Native tool projection** — Meo tools are callable in this session.
 5. **Signed in** — a native `list_pets` call with `{}` succeeds.
 
-The gateway lists its tools without a token, for MCP directories, so a successful probe or a visible tool list proves neither sign-in nor that the current chat can call Meo tools. Some clients (Claude Code) show the server as connected until the first tool call fails with `Authentication required`; start the client's OAuth action then (`/mcp` in Claude Code, `codex mcp login meo-mai-moi`, `agent mcp login meo-mai-moi` in Cursor). An empty or unrelated `tool_search` result does not prove the Meo server lacks tools.
+The gateway lists its tools without a token, for MCP directories, so a successful probe or a visible tool list proves neither sign-in nor that the current chat can call Meo tools. A client can also look connected with an expired or rejected token. If a tool call fails with `Authentication required`, start the client's OAuth action (`/mcp` in Claude Code, `codex mcp login meo-mai-moi`, `agent mcp login meo-mai-moi` in Cursor). An empty or unrelated `tool_search` result does not prove the Meo server lacks tools.
 
 ### Reaching projection in Codex
 
